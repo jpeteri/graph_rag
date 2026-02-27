@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka RAG Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Same styles as above */
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Your React or Vue app can go here -->
+        <simple-dashboard></simple-dashboard>
+    </div>
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // Vue.js version of the dashboard (optional)
+        const { createApp } = Vue
+        
+        createApp({
+            data() {
+                return {
+                    apiBase: 'http://localhost:5000/api/v1',
+                    health: {},
+                    query: '',
+                    result: null,
+                    loading: false
+                }
+            },
+            methods: {
+                async checkHealth() {
+                    const res = await fetch(`${this.apiBase}/health`)
+                    this.health = await res.json()
+                },
+                async submitQuery() {
+                    this.loading = true
+                    try {
+                        const res = await fetch(`${this.apiBase}/query`, {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({question: this.query})
+                        })
+                        this.result = await res.json()
+                    } finally {
+                        this.loading = false
+                    }
+                }
+            },
+            mounted() {
+                this.checkHealth()
+            }
+        }).mount('#app')
+    </script>
+</body>
+</html>

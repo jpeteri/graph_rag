@@ -1,0 +1,30 @@
+# Web & Environment
+flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+gunicorn>=21.2.0
+requests>=2.31.0
+
+# Database & AI Models
+neo4j>=5.14.0
+groq>=0.5.0
+sentence-transformers>=3.0.0
+huggingface-hub>=0.20.0
+# The Core AI Stack (Updated for 3.12 compatibility)
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-groq>=0.2.0
+langchain-text-splitters>=0.3.0
+langgraph>=0.2.0
+langsmith>=0.1.0
+
+# Data & Vector Ops
+numpy>=1.26.0,<2.0.0
+pandas>=2.1.1
+tiktoken>=0.7.0
+chromadb>=0.4.24
+
+# The "Glue" (Must be 2.7+ for LangGraph/LangChain 0.3)
+pydantic>=2.7.4
+pydantic-settings>=2.0.0
+packaging>=24.0

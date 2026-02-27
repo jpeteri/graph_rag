@@ -1,0 +1,15 @@
+flask==3.0.0
+flask-cors==4.0.0
+python-dotenv==1.0.0
+neo4j==5.14.0
+groq==0.5.0
+langchain==0.1.20
+langchain-groq==0.1.0
+sentence-transformers==2.2.2
+numpy==1.26.0
+pandas==2.1.1
+tiktoken==0.7.0
+chromadb==0.4.24
+pydantic==2.4.0
+requests==2.31.0
+gunicorn==21.2.0

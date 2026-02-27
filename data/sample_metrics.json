@@ -1,0 +1,88 @@
+[
+  {
+    "broker_id": "1001",
+    "topic": "N/A",
+    "partition": "0",
+    "component": "kafka",
+    "description": "Kafka metric for broker 1001 client KafkaServer: 3.0",
+    "unit": "count",
+    "typical_alert": "Monitor for anomalous patterns",
+    "sample_value": 3.0,
+    "timestamp": "2024-01-15T14:30:00Z",
+    "_original_metric": "kafka_server_kafkaserver_brokerstate",
+    "_original_labels": {
+      "clientId": "KafkaServer",
+      "broker": "1001"
+    }
+  },
+  {
+    "broker_id": "1001",
+    "topic": "N/A",
+    "partition": "0",
+    "component": "kafka",
+    "description": "Kafka metric for broker 1001 client KafkaServer: 1.0",
+    "unit": "count",
+    "typical_alert": "Monitor for anomalous patterns",
+    "sample_value": 1.0,
+    "timestamp": "2024-01-15T14:30:00Z",
+    "_original_metric": "kafka_server_kafkaserver_clusterid",
+    "_original_labels": {
+      "clientId": "KafkaServer",
+      "broker": "1001",
+      "clusterId": "prod-kafka-abc123def456"
+    }
+  },
+  {
+    "broker_id": "1001",
+    "topic": "N/A",
+    "partition": "0",
+    "component": "controller",
+    "description": "Active controller status for broker 1001 client ControllerMetrics: 1.0",
+    "unit": "count",
+    "typical_alert": "No active controller in cluster (when != 1)",
+    "sample_value": 1.0,
+    "timestamp": "2024-01-15T14:30:00Z",
+    "_original_metric": "kafka_controller_kafkacontroller_activecontrollercount",
+    "_original_labels": {
+      "clientId": "ControllerMetrics",
+      "broker": "1001"
+    }
+  },
+  {
+    "broker_id": "1001",
+    "topic": "orders",
+    "partition": "0",
+    "component": "broker_topic",
+    "description": "Message rate for broker 1001 topic orders partition 0: 1250.0 per second",
+    "unit": "per_second",
+    "typical_alert": "Monitor for sudden drop (when drop > 50%)",
+    "sample_value": 1250.0,
+    "timestamp": "2024-01-15T14:30:00Z",
+    "_original_metric": "kafka_server_brokertopicmetrics_messagesinpersec_count",
+    "_original_labels": {
+      "clientId": "BrokerMetrics",
+      "broker": "1001",
+      "topic": "orders",
+      "partition": "0"
+    }
+  },
+  {
+    "broker_id": "1002",
+    "topic": "orders",
+    "partition": "0",
+    "component": "consumer",
+    "description": "Consumer lag for consumer-1 group order-processors topic orders partition 0: 250.0",
+    "unit": "count",
+    "typical_alert": "Alert when > 1000",
+    "sample_value": 250.0,
+    "timestamp": "2024-01-15T14:30:00Z",
+    "_original_metric": "kafka_consumer_consumer_fetch_manager_metrics_records_lag_max",
+    "_original_labels": {
+      "clientId": "consumer-1",
+      "broker": "1002",
+      "topic": "orders",
+      "partition": "0",
+      "group": "order-processors"
+    }
+  }
+]

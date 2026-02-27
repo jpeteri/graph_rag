@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka Graph RAG Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .status-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .status-item {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .status-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .status-value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .status-value.healthy {
+            color: #28a745;
+        }
+        
+        .status-value.unhealthy {
+            color: #dc3545;
+        }
+        
+        .query-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .query-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .input-group button {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .input-group button:hover {
+            background: #5a67d8;
+        }
+        
+        .input-group button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .sample-queries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .sample-query {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .sample-query:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .result-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .confidence-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .confidence-high {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .confidence-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .confidence-low {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .answer-box {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        
+        .metrics-info {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            font-size: 14px;
+            padding: 10px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kafka Graph RAG Tester</h1>
+            <p>Query Kafka JMX metrics using natural language</p>
+        </div>
+        
+        <div class="content">
+            <!-- Status Panel -->
+            <div class="status-box">
+                <div class="status-item">
+                    <div class="status-label">Neo4j</div>
+                    <div class="status-value" id="neo4j-status">Checking...</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Groq</div>
+                    <div class="status-value" id="groq-status">Checking...</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Brokers</div>
+                    <div class="status-value" id="broker-count">-</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Topics</div>
+                    <div class="status-value" id="topic-count">-</div>
+                </div>
+            </div>
+            
+            <!-- Query Section -->
+            <div class="query-section">
+                <h2>Ask a Question</h2>
+                <div class="input-group">
+                    <input type="text" id="query-input" 
+                           placeholder="e.g., What is the health of my Kafka cluster?"
+                           onkeypress="if(event.key === 'Enter') submitQuery()">
+                    <button onclick="submitQuery()" id="submit-btn">Submit</button>
+                </div>
+                
+                <div class="sample-queries">
+                    <span class="sample-query" onclick="setQuery('What is the overall health of my Kafka cluster?')">Cluster Health</span>
+                    <span class="sample-query" onclick="setQuery('Which broker is the active controller?')">Active Controller</span>
+                    <span class="sample-query" onclick="setQuery('Are there any under-replicated partitions?')">Under-replicated Partitions</span>
+                    <span class="sample-query" onclick="setQuery('Show me topics with high consumer lag')">Consumer Lag</span>
+                    <span class="sample-query" onclick="setQuery('What is the message throughput?')">Message Throughput</span>
+                </div>
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing metrics...</p>
+            </div>
+            
+            <!-- Error Message -->
+            <div id="error" class="error" style="display: none;"></div>
+            
+            <!-- Result Section -->
+            <div id="result-section" class="result-section" style="display: none;">
+                <div class="result-header">
+                    <h2>Answer</h2>
+                    <span id="confidence-badge" class="confidence-badge"></span>
+                </div>
+                
+                <div id="answer" class="answer-box"></div>
+                
+                <div class="metrics-info">
+                    <span><span id="metrics-count">0</span> metrics analyzed</span>
+                    <span><span id="anomalies-count">0</span> anomalies</span>
+                    <span><span id="processing-time">0</span>s</span>
+                </div>
+            </div>
+            
+            <div class="footer">
+                Kafka Graph RAG System v1.0
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://172.18.46.122:5000/api/v1';
+        
+        // Check health on load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkHealth();
+        });
+        
+        // Health check
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                document.getElementById('neo4j-status').textContent = data.neo4j || 'unknown';
+                document.getElementById('neo4j-status').className = data.neo4j === 'connected' ? 'status-value healthy' : 'status-value unhealthy';
+                
+                document.getElementById('groq-status').textContent = 'available';
+                document.getElementById('groq-status').className = 'status-value healthy';
+                
+                // Get cluster summary for counts
+                const summaryRes = await fetch(`${API_BASE}/cluster/summary`);
+                const summary = await summaryRes.json();
+                
+                document.getElementById('broker-count').textContent = summary.broker_count || '-';
+                document.getElementById('topic-count').textContent = summary.topic_count || '-';
+                
+            } catch (error) {
+                console.error('Health check failed:', error);
+            }
+        }
+        
+        // Set query from sample
+        function setQuery(query) {
+            document.getElementById('query-input').value = query;
+        }
+        
+        // Submit query
+        async function submitQuery() {
+            const query = document.getElementById('query-input').value.trim();
+            if (!query) return;
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('submit-btn').disabled = true;
+            
+            try {
+                const response = await fetch(`${API_BASE}/query`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        question: query,
+                        limit: 10
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayResult(data);
+                } else {
+                    showError(data.error || 'Unknown error');
+                }
+            } catch (error) {
+                showError('Connection error: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('submit-btn').disabled = false;
+            }
+        }
+        
+        // Display result
+        function displayResult(data) {
+            document.getElementById('result-section').style.display = 'block';
+            
+            // Answer
+            document.getElementById('answer').textContent = data.answer || 'No answer provided';
+            
+            // Confidence
+            const confidence = data.confidence || 'Low';
+            const badge = document.getElementById('confidence-badge');
+            badge.textContent = confidence;
+            badge.className = `confidence-badge confidence-${confidence.toLowerCase()}`;
+            
+            // Metrics
+            document.getElementById('metrics-count').textContent = data.metrics_used || 0;
+            document.getElementById('anomalies-count').textContent = data.anomalies_found || 0;
+            document.getElementById('processing-time').textContent = data.processing_time || 0;
+        }
+        
+        // Show error
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

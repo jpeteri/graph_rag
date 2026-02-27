@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka Graph RAG Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .status-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .status-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid #667eea;
+        }
+        
+        .status-card.healthy {
+            border-left-color: #28a745;
+        }
+        
+        .status-card.unhealthy {
+            border-left-color: #dc3545;
+        }
+        
+        .status-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .status-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .query-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .query-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .input-group button {
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .input-group button:hover {
+            background: #5a67d8;
+        }
+        
+        .input-group button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .sample-queries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .sample-query {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .sample-query:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .result-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .result-header h2 {
+            color: #333;
+        }
+        
+        .confidence-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .confidence-high {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .confidence-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .confidence-low {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .answer-box {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            white-space: pre-wrap;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .metrics-used {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .metrics-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .metrics-panel h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .metric-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .metric-card .metric-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .metric-card .metric-value {
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .metric-card .metric-meta {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .json-viewer {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Kafka Graph RAG System</h1>
+            <p>Intelligent Query Interface for Kafka JMX Metrics</p>
+        </div>
+        
+        <div class="content">
+            <!-- Status Panel -->
+            <div class="status-panel">
+                <div class="status-card" id="neo4j-status">
+                    <h3>Neo4j Status</h3>
+                    <div class="value">Checking...</div>
+                </div>
+                <div class="status-card" id="groq-status">
+                    <h3>Groq Status</h3>
+                    <div class="value">Checking...</div>
+                </div>
+                <div class="status-card" id="brokers-status">
+                    <h3>Active Brokers</h3>
+                    <div class="value">-</div>
+                </div>
+                <div class="status-card" id="topics-status">
+                    <h3>Topics</h3>
+                    <div class="value">-</div>
+                </div>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <div class="tab-container">
+                <div class="tab active" onclick="switchTab('query')">🔍 Query</div>
+                <div class="tab" onclick="switchTab('metrics')">📊 Live Metrics</div>
+                <div class="tab" onclick="switchTab('anomalies')">⚠️ Anomalies</div>
+                <div class="tab" onclick="switchTab('cluster')">📈 Cluster Summary</div>
+            </div>
+            
+            <!-- Query Tab -->
+            <div id="tab-query" class="tab-content active">
+                <div class="query-section">
+                    <h2>Ask a Question</h2>
+                    <div class="input-group">
+                        <input type="text" id="query-input" 
+                               placeholder="e.g., What is the overall health of my Kafka cluster?" 
+                               onkeypress="if(event.key === 'Enter') submitQuery()">
+                        <button onclick="submitQuery()" id="submit-btn">Ask AI</button>
+                    </div>
+                    
+                    <div class="sample-queries">
+                        <span class="sample-query" onclick="setQuery('What is the overall health of my Kafka cluster?')">Cluster Health</span>
+                        <span class="sample-query" onclick="setQuery('Which broker is the active controller?')">Active Controller</span>
+                        <span class="sample-query" onclick="setQuery('Are there any under-replicated partitions?')">Under-replicated Partitions</span>
+                        <span class="sample-query" onclick="setQuery('Show me topics with high consumer lag')">Consumer Lag</span>
+                        <span class="sample-query" onclick="setQuery('What is the message throughput?')">Message Throughput</span>
+                        <span class="sample-query" onclick="setQuery('Are there any anomalies in the last 24 hours?')">Anomalies</span>
+                    </div>
+                </div>
+                
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing metrics with AI...</p>
+                </div>
+                
+                <div id="error" class="error" style="display: none;"></div>
+                
+                <div id="result-section" class="result-section" style="display: none;">
+                    <div class="result-header">
+                        <h2>Answer</h2>
+                        <span id="confidence-badge" class="confidence-badge"></span>
+                    </div>
+                    
+                    <div id="answer" class="answer-box"></div>
+                    
+                    <div class="metrics-used">
+                        <span>📊 <span id="metrics-count">0</span> metrics analyzed</span>
+                        <span>⚠️ <span id="anomalies-count">0</span> anomalies found</span>
+                        <span>⏱️ <span id="processing-time">0</span>s</span>
+                    </div>
+                    
+                    <div class="metrics-panel" style="margin-top: 20px;">
+                        <h3>Relevant Metrics Used</h3>
+                        <div id="metrics-grid" class="metrics-grid"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Metrics Tab -->
+            <div id="tab-metrics" class="tab-content">
+                <div class="query-section">
+                    <h2>Live Metrics Stream</h2>
+                    <button onclick="loadRecentMetrics()" class="refresh-btn">🔄 Refresh</button>
+                </div>
+                <div id="metrics-list" class="metrics-grid"></div>
+            </div>
+            
+            <!-- Anomalies Tab -->
+            <div id="tab-anomalies" class="tab-content">
+                <div class="query-section">
+                    <h2>Detected Anomalies</h2>
+                    <select id="anomaly-hours" onchange="loadAnomalies()">
+                        <option value="24">Last 24 hours</option>
+                        <option value="48">Last 48 hours</option>
+                        <option value="72">Last 72 hours</option>
+                        <option value="168">Last 7 days</option>
+                    </select>
+                </div>
+                <div id="anomalies-list" class="metrics-grid"></div>
+            </div>
+            
+            <!-- Cluster Summary Tab -->
+            <div id="tab-cluster" class="tab-content">
+                <div class="query-section">
+                    <h2>Cluster Summary</h2>
+                    <button onclick="loadClusterSummary()" class="refresh-btn">🔄 Refresh</button>
+                </div>
+                <div id="cluster-summary" class="metrics-panel">
+                    <pre id="summary-json" class="json-viewer">Loading...</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:5000/api/v1';
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkHealth();
+            loadClusterSummary();
+            loadRecentMetrics();
+            loadAnomalies();
+            
+            // Refresh status every 30 seconds
+            setInterval(checkHealth, 30000);
+        });
+        
+        // Tab switching
+        function switchTab(tabName) {
+            // Update tab headers
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            
+            // Load data for the tab
+            if (tabName === 'metrics') loadRecentMetrics();
+            if (tabName === 'anomalies') loadAnomalies();
+            if (tabName === 'cluster') loadClusterSummary();
+        }
+        
+        // Health check
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                updateStatusCard('neo4j-status', data.neo4j, data.neo4j === 'connected');
+                updateStatusCard('groq-status', 'Available', true);
+                
+                if (data.status === 'healthy') {
+                    // Also load cluster summary for broker/topic counts
+                    const summary = await fetch(`${API_BASE}/cluster/summary`).then(r => r.json());
+                    updateStatusCard('brokers-status', summary.broker_count || '-', true);
+                    updateStatusCard('topics-status', summary.topic_count || '-', true);
+                }
+            } catch (error) {
+                console.error('Health check failed:', error);
+            }
+        }
+        
+        function updateStatusCard(id, value, isHealthy) {
+            const card = document.getElementById(id);
+            card.querySelector('.value').textContent = value;
+            card.className = `status-card ${isHealthy ? 'healthy' : 'unhealthy'}`;
+        }
+        
+        // Set query from sample
+        function setQuery(query) {
+            document.getElementById('query-input').value = query;
+        }
+        
+        // Submit query
+        async function submitQuery() {
+            const query = document.getElementById('query-input').value.trim();
+            if (!query) return;
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('submit-btn').disabled = true;
+            
+            try {
+                const response = await fetch(`${API_BASE}/query`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        question: query,
+                        limit: 10
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayResult(data);
+                } else {
+                    showError(data.error || 'Unknown error occurred');
+                }
+            } catch (error) {
+                showError('Failed to connect to API: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('submit-btn').disabled = false;
+            }
+        }
+        
+        // Display query result
+        function displayResult(data) {
+            document.getElementById('result-section').style.display = 'block';
+            
+            // Answer
+            document.getElementById('answer').textContent = data.answer || 'No answer provided';
+            
+            // Confidence badge
+            const confidence = data.confidence || 'Low';
+            const badge = document.getElementById('confidence-badge');
+            badge.textContent = confidence;
+            badge.className = `confidence-badge confidence-${confidence.toLowerCase()}`;
+            
+            // Metrics
+            document.getElementById('metrics-count').textContent = data.metrics_used || 0;
+            document.getElementById('anomalies-count').textContent = data.anomalies_found || 0;
+            document.getElementById('processing-time').textContent = data.processing_time || 0;
+            
+            // Metrics grid
+            const metricsGrid = document.getElementById('metrics-grid');
+            metricsGrid.innerHTML = '';
+            
+            if (data.context && data.context.metrics) {
+                data.context.metrics.forEach(metric => {
+                    const card = document.createElement('div');
+                    card.className = 'metric-card';
+                    card.innerHTML = `
+                        <div class="metric-name">${metric.description || 'Unknown metric'}</div>
+                        <div class="metric-value">${metric.value || 0}</div>
+                        <div class="metric-meta">
+                            <span>Broker: ${metric.broker || 'N/A'}</span>
+                            <span>Topic: ${metric.topic || 'N/A'}</span>
+                        </div>
+                    `;
+                    metricsGrid.appendChild(card);
+                });
+            }
+        }
+        
+        // Load recent metrics
+        async function loadRecentMetrics() {
+            try {
+                const response = await fetch(`${API_BASE}/metrics/recent?limit=20`);
+                const data = await response.json();
+                
+                const container = document.getElementById('metrics-list');
+                container.innerHTML = '';
+                
+                if (Array.isArray(data)) {
+                    data.forEach(metric => {
+                        const card = document.createElement('div');
+                        card.className = 'metric-card';
+                        card.innerHTML = `
+                            <div class="metric-name">${metric.description || 'Unknown'}</div>
+                            <div class="metric-value">${metric.value || 0} ${metric.unit || ''}</div>
+                            <div class="metric-meta">
+                                <span>Broker: ${metric.broker || 'N/A'}</span>
+                                <span>Topic: ${metric.topic || 'N/A'}</span>
+                                <span>${new Date(metric.timestamp).toLocaleString()}</span>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to load metrics:', error);
+            }
+        }
+        
+        // Load anomalies
+        async function loadAnomalies() {
+            const hours = document.getElementById('anomaly-hours').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/metrics/anomalies?hours=${hours}`);
+                const data = await response.json();
+                
+                const container = document.getElementById('anomalies-list');
+                container.innerHTML = '';
+                
+                if (Array.isArray(data) && data.length > 0) {
+                    data.forEach(anomaly => {
+                        const card = document.createElement('div');
+                        card.className = 'metric-card';
+                        card.style.borderLeftColor = '#dc3545';
+                        card.innerHTML = `
+                            <div class="metric-name">Anomaly Detected</div>
+                            <div class="metric-value">${anomaly.value || 0}</div>
+                            <div class="metric-meta">
+                                <span>Mean: ${anomaly.mean?.toFixed(2) || 0}</span>
+                                <span>Deviation: ${anomaly.deviation?.toFixed(2) || 0}</span>
+                                <span>${new Date(anomaly.timestamp).toLocaleString()}</span>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                } else {
+                    container.innerHTML = '<p style="text-align: center; color: #666;">No anomalies detected</p>';
+                }
+            } catch (error) {
+                console.error('Failed to load anomalies:', error);
+            }
+        }
+        
+        // Load cluster summary
+        async function loadClusterSummary() {
+            try {
+                const response = await fetch(`${API_BASE}/cluster/summary`);
+                const data = await response.json();
+                
+                document.getElementById('summary-json').textContent = 
+                    JSON.stringify(data, null, 2);
+            } catch (error) {
+                console.error('Failed to load cluster summary:', error);
+            }
+        }
+        
+        // Show error
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

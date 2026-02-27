@@ -1,0 +1,292 @@
+2026-02-27 07:02:53,821 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:02:53,821 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:02:53,821 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:02:53,831 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://172.18.46.122:5000
+2026-02-27 07:02:53,831 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-27 07:02:53,832 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:02:59,862 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:02:59,862 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:02:59,862 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:02:59,867 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:02:59,868 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:03:09,990 - api.middleware - INFO - Request to /dashboard took 0.006s
+2026-02-27 07:03:09,992 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:03:09] "GET /dashboard HTTP/1.1" 200 -
+2026-02-27 07:08:27,336 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:08:27,337 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:08:27,337 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:08:27,346 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://172.18.46.122:5000
+2026-02-27 07:08:27,346 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-27 07:08:27,347 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:08:33,338 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:08:33,338 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:08:33,338 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:08:33,344 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:08:33,344 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:08:40,771 - api.middleware - INFO - Request to /dashboard took 0.004s
+2026-02-27 07:08:40,772 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:08:40] "GET /dashboard HTTP/1.1" 200 -
+2026-02-27 07:15:25,330 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:15:25,331 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:15:25,331 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:15:25,340 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://172.18.46.122:5000
+2026-02-27 07:15:25,340 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-27 07:15:25,341 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:15:31,399 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:15:31,400 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:15:31,400 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:15:31,405 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:15:31,405 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:16:10,298 - database.neo4j_connection - INFO - ✅ Successfully connected to Neo4j Aura
+2026-02-27 07:16:10,299 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-02-27 07:16:10,299 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-02-27 07:16:13,729 - embedding.service - INFO - Loaded embedding model: all-MiniLM-L6-v2
+2026-02-27 07:16:13,777 - api.middleware - INFO - Request to /api/v1/health took 3.832s
+2026-02-27 07:16:13,780 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:16:13] "GET /api/v1/health HTTP/1.1" 200 -
+2026-02-27 07:17:00,290 - api.middleware - INFO - Request to /dashboard took 0.005s
+2026-02-27 07:17:00,291 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:17:00] "GET /dashboard HTTP/1.1" 200 -
+2026-02-27 07:18:16,082 - api.middleware - INFO - Request to /dashboard took 0.003s
+2026-02-27 07:18:16,083 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:18:16] "GET /dashboard HTTP/1.1" 200 -
+2026-02-27 07:18:16,098 - api.middleware - ERROR - Error: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-02-27 07:18:16,098 - api.middleware - INFO - Request to /favicon.ico took 0.000s
+2026-02-27 07:18:16,098 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:18:16] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2026-02-27 07:18:16,167 - api.middleware - INFO - Request to /api/v1/health took 0.072s
+2026-02-27 07:18:16,167 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:18:16] "GET /api/v1/health HTTP/1.1" 200 -
+2026-02-27 07:18:16,260 - api.middleware - INFO - Request to /api/v1/cluster/summary took 0.077s
+2026-02-27 07:18:16,260 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:18:16] "GET /api/v1/cluster/summary HTTP/1.1" 200 -
+2026-02-27 07:18:21,411 - rag.query_engine - INFO - 🔍 Processing query: What is the overall health of my Kafka cluster?
+2026-02-27 07:18:21,558 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:18:21,888 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-27 07:18:21,889 - rag.query_engine - ERROR - ❌ Error processing query: Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-02-27 07:18:21,889 - api.middleware - INFO - Request to /api/v1/query took 0.479s
+2026-02-27 07:18:21,889 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:18:21] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:25:39,592 - werkzeug - INFO -  * Detected change in '/home/ec2-user/AI_Projects/kafka-graph-rag/check.py', reloading
+2026-02-27 07:25:41,475 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:25:49,814 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:25:49,814 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:25:49,814 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:25:49,824 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:25:49,825 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:25:54,048 - werkzeug - INFO -  * Detected change in '/home/ec2-user/AI_Projects/kafka-graph-rag/check.py', reloading
+2026-02-27 07:25:55,207 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:26:01,379 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:26:01,379 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:26:01,380 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:26:01,385 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:26:01,386 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:26:58,915 - werkzeug - INFO -  * Detected change in '/home/ec2-user/AI_Projects/kafka-graph-rag/config/settings.py', reloading
+2026-02-27 07:27:00,096 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:27:07,882 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:27:07,882 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:27:07,883 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:27:07,888 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:27:07,888 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:27:16,591 - database.neo4j_connection - INFO - ✅ Successfully connected to Neo4j Aura
+2026-02-27 07:27:16,592 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-02-27 07:27:16,592 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-02-27 07:27:19,945 - embedding.service - INFO - Loaded embedding model: all-MiniLM-L6-v2
+2026-02-27 07:27:19,999 - rag.query_engine - INFO - 🔍 Processing query: What is the overall health of my Kafka cluster?
+2026-02-27 07:27:20,062 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:27:20,311 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-27 07:27:20,364 - rag.query_engine - ERROR - ❌ Error processing query: Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-02-27 07:27:20,365 - api.middleware - INFO - Request to /api/v1/query took 4.163s
+2026-02-27 07:27:20,366 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:27:20] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:27:45,352 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:27:45,352 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:27:45,352 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:27:45,362 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://172.18.46.122:5000
+2026-02-27 07:27:45,362 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-27 07:27:45,363 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:27:51,316 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:27:51,316 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:27:51,316 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:27:51,321 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:27:51,321 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:27:51,367 - api.middleware - INFO - Request to /dashboard took 0.004s
+2026-02-27 07:27:51,368 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:27:51] "GET /dashboard HTTP/1.1" 200 -
+2026-02-27 07:27:51,388 - api.middleware - ERROR - Error: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-02-27 07:27:51,395 - api.middleware - INFO - Request to /favicon.ico took 0.008s
+2026-02-27 07:27:51,396 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:27:51] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2026-02-27 07:27:51,589 - database.neo4j_connection - INFO - ✅ Successfully connected to Neo4j Aura
+2026-02-27 07:27:51,590 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-02-27 07:27:51,590 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-02-27 07:27:54,917 - embedding.service - INFO - Loaded embedding model: all-MiniLM-L6-v2
+2026-02-27 07:27:54,961 - api.middleware - INFO - Request to /api/v1/health took 3.581s
+2026-02-27 07:27:54,961 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:27:54] "GET /api/v1/health HTTP/1.1" 200 -
+2026-02-27 07:27:54,997 - api.middleware - INFO - Request to /api/v1/cluster/summary took 0.018s
+2026-02-27 07:27:54,997 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:27:54] "GET /api/v1/cluster/summary HTTP/1.1" 200 -
+2026-02-27 07:27:57,713 - rag.query_engine - INFO - 🔍 Processing query: What is the message throughput?
+2026-02-27 07:27:57,770 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:27:58,004 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-27 07:27:58,005 - rag.query_engine - ERROR - ❌ Error processing query: Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-02-27 07:27:58,005 - api.middleware - INFO - Request to /api/v1/query took 0.293s
+2026-02-27 07:27:58,006 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:27:58] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:29:59,827 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:29:59,827 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:29:59,828 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:29:59,837 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://172.18.46.122:5000
+2026-02-27 07:29:59,837 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-27 07:29:59,838 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:30:10,562 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:30:10,562 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:30:10,562 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:30:10,568 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:30:10,568 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:30:10,841 - database.neo4j_connection - INFO - ✅ Successfully connected to Neo4j Aura
+2026-02-27 07:30:10,842 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-02-27 07:30:10,842 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-02-27 07:30:14,220 - embedding.service - INFO - Loaded embedding model: all-MiniLM-L6-v2
+2026-02-27 07:30:14,281 - api.middleware - INFO - Request to /api/v1/health took 3.671s
+2026-02-27 07:30:14,283 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:30:14] "GET /api/v1/health HTTP/1.1" 200 -
+2026-02-27 07:30:14,298 - api.middleware - ERROR - Error: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-02-27 07:30:14,299 - api.middleware - INFO - Request to /favicon.ico took 0.000s
+2026-02-27 07:30:14,299 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:30:14] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2026-02-27 07:30:24,655 - api.middleware - INFO - Request to /dashboard took 0.005s
+2026-02-27 07:30:24,655 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:30:24] "GET /dashboard HTTP/1.1" 200 -
+2026-02-27 07:30:24,672 - api.middleware - ERROR - Error: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-02-27 07:30:24,672 - api.middleware - INFO - Request to /favicon.ico took 0.000s
+2026-02-27 07:30:24,672 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:30:24] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2026-02-27 07:30:24,678 - api.middleware - INFO - Request to /api/v1/health took 0.012s
+2026-02-27 07:30:24,678 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:30:24] "GET /api/v1/health HTTP/1.1" 200 -
+2026-02-27 07:30:24,759 - api.middleware - INFO - Request to /api/v1/cluster/summary took 0.065s
+2026-02-27 07:30:24,759 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:30:24] "GET /api/v1/cluster/summary HTTP/1.1" 200 -
+2026-02-27 07:30:27,028 - rag.query_engine - INFO - 🔍 Processing query: What is the message throughput?
+2026-02-27 07:30:27,076 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:30:28,110 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:30:28,124 - api.middleware - INFO - Request to /api/v1/query took 1.097s
+2026-02-27 07:30:28,125 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:30:28] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:30:41,828 - rag.query_engine - INFO - 🔍 Processing query: What is the overall health of my Kafka cluster?
+2026-02-27 07:30:41,898 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:30:42,902 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:30:42,904 - api.middleware - INFO - Request to /api/v1/query took 1.076s
+2026-02-27 07:30:42,904 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:30:42] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:31:02,340 - rag.query_engine - INFO - 🔍 Processing query: Show me topics with high consumer lag
+2026-02-27 07:31:02,424 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:31:03,207 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:31:03,208 - api.middleware - INFO - Request to /api/v1/query took 0.868s
+2026-02-27 07:31:03,208 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:31:03] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:31:23,540 - rag.query_engine - INFO - 🔍 Processing query: how many kafka topics exists?
+2026-02-27 07:31:23,621 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:31:24,216 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:31:24,218 - api.middleware - INFO - Request to /api/v1/query took 0.678s
+2026-02-27 07:31:24,218 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:31:24] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:31:37,780 - rag.query_engine - INFO - 🔍 Processing query: how many kafka topics exists? and list them
+2026-02-27 07:31:37,836 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:31:38,850 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:31:38,851 - api.middleware - INFO - Request to /api/v1/query took 1.072s
+2026-02-27 07:31:38,852 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:31:38] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:32:00,236 - rag.query_engine - INFO - 🔍 Processing query: Which broker is the active controller?
+2026-02-27 07:32:00,308 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:32:00,908 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:32:00,909 - api.middleware - INFO - Request to /api/v1/query took 0.673s
+2026-02-27 07:32:00,910 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:32:00] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:33:33,861 - rag.query_engine - INFO - 🔍 Processing query: what is kafka, give one line answer
+2026-02-27 07:33:33,917 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:33:34,771 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:33:34,773 - api.middleware - INFO - Request to /api/v1/query took 0.912s
+2026-02-27 07:33:34,773 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:33:34] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:33:47,356 - rag.query_engine - INFO - 🔍 Processing query: what is kafka?
+2026-02-27 07:33:47,412 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:33:48,410 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:33:48,411 - api.middleware - INFO - Request to /api/v1/query took 1.055s
+2026-02-27 07:33:48,412 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:33:48] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:38:12,164 - werkzeug - INFO -  * Detected change in '/home/ec2-user/AI_Projects/kafka-graph-rag/rag/prompt_templates.py', reloading
+2026-02-27 07:38:13,289 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:38:19,261 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:38:19,261 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:38:19,261 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:38:19,267 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:38:19,267 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:38:57,721 - werkzeug - INFO -  * Detected change in '/home/ec2-user/AI_Projects/kafka-graph-rag/rag/query_engine.py', reloading
+2026-02-27 07:38:58,851 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:39:06,338 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:39:06,338 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:39:06,338 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:39:06,343 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:39:06,344 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:39:39,659 - werkzeug - INFO -  * Detected change in '/home/ec2-user/AI_Projects/kafka-graph-rag/rag/retriever.py', reloading
+2026-02-27 07:39:40,862 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 07:39:46,913 - utils.logger - INFO - Kafka Graph RAG application initialized
+2026-02-27 07:39:46,913 - utils.logger - INFO - API URL: http://172.18.46.122:5000/api/v1
+2026-02-27 07:39:46,914 - utils.logger - INFO - Dashboard: http://172.18.46.122:5000/dashboard
+2026-02-27 07:39:46,919 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 07:39:46,919 - werkzeug - INFO -  * Debugger PIN: 133-022-576
+2026-02-27 07:39:54,704 - database.neo4j_connection - INFO - ✅ Successfully connected to Neo4j Aura
+2026-02-27 07:39:54,705 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-02-27 07:39:54,705 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-02-27 07:39:58,132 - embedding.service - INFO - Loaded embedding model: all-MiniLM-L6-v2
+2026-02-27 07:39:58,192 - api.middleware - INFO - Request to /api/v1/health took 3.895s
+2026-02-27 07:39:58,195 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:39:58] "GET /api/v1/health HTTP/1.1" 200 -
+2026-02-27 07:39:58,211 - api.middleware - ERROR - Error: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-02-27 07:39:58,211 - api.middleware - INFO - Request to /favicon.ico took 0.001s
+2026-02-27 07:39:58,211 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:39:58] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2026-02-27 07:40:05,078 - api.middleware - INFO - Request to /dashboard took 0.005s
+2026-02-27 07:40:05,079 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:05] "GET /dashboard HTTP/1.1" 200 -
+2026-02-27 07:40:05,093 - api.middleware - ERROR - Error: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-02-27 07:40:05,093 - api.middleware - INFO - Request to /favicon.ico took 0.000s
+2026-02-27 07:40:05,094 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:05] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2026-02-27 07:40:05,108 - api.middleware - INFO - Request to /api/v1/health took 0.018s
+2026-02-27 07:40:05,109 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:05] "GET /api/v1/health HTTP/1.1" 200 -
+2026-02-27 07:40:05,160 - api.middleware - INFO - Request to /api/v1/cluster/summary took 0.035s
+2026-02-27 07:40:05,160 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:05] "GET /api/v1/cluster/summary HTTP/1.1" 200 -
+2026-02-27 07:40:10,300 - api.middleware - INFO - Request to /dashboard took 0.000s
+2026-02-27 07:40:10,301 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:10] "GET /dashboard HTTP/1.1" 200 -
+2026-02-27 07:40:10,313 - api.middleware - ERROR - Error: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2026-02-27 07:40:10,314 - api.middleware - INFO - Request to /favicon.ico took 0.001s
+2026-02-27 07:40:10,314 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:10] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2026-02-27 07:40:10,357 - api.middleware - INFO - Request to /api/v1/health took 0.046s
+2026-02-27 07:40:10,358 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:10] "GET /api/v1/health HTTP/1.1" 200 -
+2026-02-27 07:40:10,389 - api.middleware - INFO - Request to /api/v1/cluster/summary took 0.016s
+2026-02-27 07:40:10,389 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:10] "GET /api/v1/cluster/summary HTTP/1.1" 200 -
+2026-02-27 07:40:25,083 - rag.query_engine - INFO - 🔍 Detected question type: concise
+2026-02-27 07:40:25,083 - rag.query_engine - INFO - 📊 Retrieving context for: how many kafka partitions exist?
+2026-02-27 07:40:25,149 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:40:25,384 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:40:25,398 - rag.query_engine - INFO - ✅ Query processed in 0.32s
+2026-02-27 07:40:25,399 - api.middleware - INFO - Request to /api/v1/query took 0.317s
+2026-02-27 07:40:25,399 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:25] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:40:41,625 - rag.query_engine - INFO - 🔍 Detected question type: concise
+2026-02-27 07:40:41,625 - rag.query_engine - INFO - 📊 Retrieving context for: how many kafka topics exist?
+2026-02-27 07:40:41,712 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:40:42,182 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:40:42,182 - rag.query_engine - INFO - ✅ Query processed in 0.56s
+2026-02-27 07:40:42,183 - api.middleware - INFO - Request to /api/v1/query took 0.558s
+2026-02-27 07:40:42,183 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:42] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:40:49,785 - rag.query_engine - INFO - 🔍 Detected question type: concise
+2026-02-27 07:40:49,785 - rag.query_engine - INFO - 📊 Retrieving context for: how many kafka topics exist? what are they?
+2026-02-27 07:40:49,844 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:40:50,034 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:40:50,035 - rag.query_engine - INFO - ✅ Query processed in 0.25s
+2026-02-27 07:40:50,035 - api.middleware - INFO - Request to /api/v1/query took 0.250s
+2026-02-27 07:40:50,036 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:40:50] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:41:08,594 - rag.query_engine - INFO - 🔍 Detected question type: concise
+2026-02-27 07:41:08,594 - rag.query_engine - INFO - 📊 Retrieving context for: Which broker is the active controller?
+2026-02-27 07:41:08,678 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:41:08,869 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:41:08,870 - rag.query_engine - INFO - ✅ Query processed in 0.28s
+2026-02-27 07:41:08,870 - api.middleware - INFO - Request to /api/v1/query took 0.276s
+2026-02-27 07:41:08,870 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:41:08] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:41:13,075 - rag.query_engine - INFO - 🔍 Detected question type: detailed
+2026-02-27 07:41:13,075 - rag.query_engine - INFO - 📊 Retrieving context for: Show me topics with high consumer lag
+2026-02-27 07:41:13,115 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:41:14,030 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:41:14,031 - rag.query_engine - INFO - ✅ Query processed in 0.96s
+2026-02-27 07:41:14,031 - api.middleware - INFO - Request to /api/v1/query took 0.957s
+2026-02-27 07:41:14,031 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:41:14] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:43:30,179 - rag.query_engine - INFO - 🔍 Detected question type: concise
+2026-02-27 07:43:30,179 - rag.query_engine - INFO - 📊 Retrieving context for: What is the message throughput?
+2026-02-27 07:43:30,295 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:43:30,488 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:43:30,490 - rag.query_engine - INFO - ✅ Query processed in 0.31s
+2026-02-27 07:43:30,490 - api.middleware - INFO - Request to /api/v1/query took 0.311s
+2026-02-27 07:43:30,491 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:43:30] "POST /api/v1/query HTTP/1.1" 200 -
+2026-02-27 07:43:36,285 - rag.query_engine - INFO - 🔍 Detected question type: concise
+2026-02-27 07:43:36,285 - rag.query_engine - INFO - 📊 Retrieving context for: What is the overall health of my Kafka cluster?
+2026-02-27 07:43:36,333 - rag.retriever - INFO - ✅ Retrieved 5 similar metrics
+2026-02-27 07:43:36,616 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 07:43:36,617 - rag.query_engine - INFO - ✅ Query processed in 0.33s
+2026-02-27 07:43:36,617 - api.middleware - INFO - Request to /api/v1/query took 0.332s
+2026-02-27 07:43:36,618 - werkzeug - INFO - 172.16.196.105 - - [27/Feb/2026 07:43:36] "POST /api/v1/query HTTP/1.1" 200 -
